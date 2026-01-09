@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kirim Pesan</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+
+<style>
+body { font-family: Arial; background:#F54927; padding:20px; color:white }
+textarea { width:100%; height:120px; border-radius:10px; padding:10px }
+button { margin-top:10px; width:100%; padding:12px; background:#F8DC63; border:none; border-radius:10px }
+</style>
+</head>
+
+<body>
+<h2>💬 Honest words for me</h2>
+
+<textarea id="msg"></textarea>
+<button onclick="sendMsg()">Kirim</button>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyD7rQRDpOiSWO42mCiXeZpp-J52i_OThKw",
+  authDomain: "honest-words-for-me.firebaseapp.com",
+  databaseURL: "https://honest-words-for-me-default-rtdb.firebaseio.com",
+  projectId: "honest-words-for-me",
+  messagingSenderId: "621540047408",
+  appId: "1:621540047408:web:f028f4e7b7afa63d498bf5"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+function sendMsg() {
+  const text = document.getElementById("msg").value.trim();
+  if (!text) return alert("Pesan kosong");
+
+  firebase.database().ref("messages").push(text)
+    .then(() => {
+      alert("Pesan terkirim 🎉");
+      document.getElementById("msg").value = "";
+    })
+    .catch(err => alert(err.message));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Admin Inbox</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+
+<style>
+body { font-family: Arial; background:#f5f5f5; padding:20px }
+.msg {
+  background:#F8DC63;
+  padding:10px;
+  margin-bottom:10px;
+  border-radius:8px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+button.delete {
+  background:#F54927;
+  border:none;
+  color:white;
+  padding:6px 10px;
+  border-radius:6px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>📥 Inbox — Honest words for me</h2>
+<div id="inbox"></div>
+
+<script>
+/* ===== FIREBASE ===== */
+const firebaseConfig = {
+  apiKey: "AIzaSyD7rQRDpOiSWO42mCiXeZpp-J52i_OThKw",
+  authDomain: "honest-words-for-me.firebaseapp.com",
+  databaseURL: "https://honest-words-for-me-default-rtdb.firebaseio.com",
+  projectId: "honest-words-for-me",
+  messagingSenderId: "621540047408",
+  appId: "1:621540047408:web:f028f4e7b7afa63d498bf5"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+/* ===== PIN ADMIN (HARDCODE) ===== */
+const pin = "1549"; // 👈 GANTI PIN DI SINI
+
+const input = prompt("Masukkan PIN admin:");
+if (input !== pin) {
+  document.body.innerHTML = "<h2>❌ Akses ditolak</h2>";
+  throw new Error("PIN salah");
+}
+
+/* ===== PESAN ===== */
+const inbox = document.getElementById("inbox");
+
+db.ref("messages").on("child_added", snap => {
+  const div = document.createElement("div");
+  div.className = "msg";
+  div.textContent = snap.val();
+  inbox.prepend(div);
+});
+</script>
+
+</body>
+</html>
